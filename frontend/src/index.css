@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #12241F;
+  --color-ink-soft: #3C4F49;
+  --color-paper: #EEF1EC;
+  --color-paper-raised: #FFFFFF;
+  --color-settle: #1F7A5C;
+  --color-settle-soft: #E4F1EB;
+  --color-owe: #C1502E;
+  --color-owe-soft: #FBEAE3;
+  --color-gold: #C9971C;
+  --color-hairline: #D7DCD5;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Torn-receipt edge: perforated zigzag along the top of auth cards */
+.receipt-edge {
+  position: relative;
+}
+
+.receipt-edge::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-image: linear-gradient(135deg, var(--color-paper) 50%, transparent 50%),
+    linear-gradient(45deg, var(--color-paper) 50%, transparent 50%);
+  background-size: 16px 16px;
+  background-position: top left;
+  background-repeat: repeat-x;
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-rise {
+    animation: fadeRise 0.5s ease-out both;
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

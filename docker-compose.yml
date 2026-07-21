@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: splitwise_mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - splitwise_network
+
+  backend:
+    build:
+      context: ./backend
+    container_name: splitwise_backend
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    env_file:
+      - ./backend/.env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/splitwise_enterprise
+    depends_on:
+      - mongo
+    volumes:
+      - ./backend/uploads:/usr/src/app/uploads
+      - ./backend/logs:/usr/src/app/logs
+    networks:
+      - splitwise_network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: splitwise_frontend
+    restart: unless-stopped
+    ports:
+      - '5173:80'
+    depends_on:
+      - backend
+    networks:
+      - splitwise_network
+
+volumes:
+  mongo_data:
+
+networks:
+  splitwise_network:
+    driver: bridge
